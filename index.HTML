@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>რუკების მკვლევარი</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+Georgian:wght@400;600;700;800&display=swap');
+
+:root {
+  --purple:#7157d9;
+  --pink:#ff78a8;
+  --yellow:#ffd66b;
+  --mint:#75d9c1;
+  --ink:#24304b;
+  --muted:#68738c;
+  --bg:#f5f3ff;
+  --line:#e9e5f7;
+}
+
+* {box-sizing:border-box}
+
+body {
+  margin:0;
+  background:linear-gradient(135deg,#fff0f5,#f0edff,#e9f8ff);
+  font-family:'Nunito','Noto Sans Georgian',sans-serif;
+  color:var(--ink);
+}
+
+button {font:inherit;cursor:pointer;border:0}
+
+.wrap {max-width:1100px;margin:auto;padding:20px}
+
+.top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  gap:12px;
+}
+
+.brand {font-size:21px;font-weight:900}
+.logo {font-size:30px}
+.points {
+  background:#fff4ce;
+  padding:12px 18px;
+  border-radius:30px;
+  font-weight:900;
+}
+
+.hero {
+  background:linear-gradient(120deg,#7157d9,#a58cf5);
+  color:white;
+  border-radius:28px;
+  padding:35px;
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  align-items:center;
+  box-shadow:0 14px 38px #4e43851a;
+}
+
+.hero h1 {font-size:clamp(30px,5vw,48px);margin:15px 0}
+.hero p {line-height:1.8;font-size:17px}
+.hero-art {font-size:130px;text-align:center}
+
+.primary {
+  background:var(--yellow);
+  color:#44340a;
+  padding:14px 22px;
+  border-radius:14px;
+  font-weight:900;
+}
+
+.secondary {
+  background:#f0edff;
+  color:var(--purple);
+  padding:12px 17px;
+  border-radius:13px;
+  font-weight:900;
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:16px;
+  margin-top:18px;
+}
+
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:23px;
+  padding:22px;
+  box-shadow:0 10px 30px #4e438510;
+}
+
+.nav {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+
+.nav button {
+  background:white;
+  border:1px solid var(--line);
+  padding:12px 17px;
+  border-radius:30px;
+  font-weight:900;
+  color:var(--muted);
+}
+
+.nav button.active {
+  background:var(--purple);
+  color:white;
+}
+
+.panel {display:none}
+.panel.active {display:block}
+
+.level {
+  border:2px solid var(--line);
+  border-radius:18px;
+  padding:16px;
+  margin:14px 0;
+  background:white;
+}
+
+.level.locked {opacity:.5;background:#f7f6fb}
+
+.level-head {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.badge {
+  background:#e9fbf5;
+  color:#20856d;
+  padding:6px 11px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:900;
+}
+
+.choices {display:grid;gap:9px;margin:13px 0}
+
+.choice {
+  background:white;
+  border:2px solid var(--line);
+  border-radius:13px;
+  padding:12px;
+  text-align:left;
+  color:var(--ink);
+  font-weight:800;
+}
+
+.choice.selected {
+  border-color:var(--purple);
+  background:#f3f0ff;
+}
+
+.small {font-size:13px;color:var(--muted);line-height:1.6}
+
+.photo {
+  width:100%;
+  max-height:340px;
+  object-fit:cover;
+  border-radius:17px;
+  margin-top:12px;
+}
+
+.photo-box {
+  background:#f7f8ff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px;
+  margin:15px 0;
+}
+
+.photo-box p {font-size:13px;color:var(--muted);line-height:1.6}
+
+.photo-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.callout {
+  background:#fff8df;
+  border:1px solid #ffebad;
+  padding:15px;
+  border-radius:15px;
+  line-height:1.7;
+}
+
+.bar {
+  height:12px;
+  background:#eeeaf8;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar i {
+  display:block;
+  height:100%;
+  width:0;
+  background:var(--mint);
+  transition:.3s;
+}
+
+.rank-icon {font-size:70px;text-align:center}
+
+.footer {
+  text-align:center;
+  color:var(--muted);
+  padding:30px;
+  font-size:13px;
+}
+
+@media(max-width:750px) {
+  .hero {grid-template-columns:1fr}
+  .hero-art {font-size:80px}
+  .grid {grid-template-columns:1fr}
+  .photo-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="brand">
+    <span class="logo">🧭</span>
+    რუკების მკვლევარი
+  </div>
+  <div class="points">⭐ <span id="points">0</span> ქულა</div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>გახდი რუკების მკვლევარი!</h1>
+    <p>
+      შეისწავლე რუკები, დააკვირდი რეალურ ფოტოებს
+      და შეასრულე სახალისო გამოწვევები.
+      ყოველი სწორი პასუხი ქულებს გაძლევს!
+    </p>
+    <button class="primary" onclick="openTab('practice')">
+      დავიწყოთ თამაში 🚀
+    </button>
+  </div>
+  <div class="hero-art">🗺️🌎🏅</div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <h2>შენი გეოგრაფიული გზა</h2>
+    <p class="small">გაიარე ხუთივე ეტაპი და გახდი რუკების ექსპერტი!</p>
+    <div id="levelOverview"></div>
+  </div>
+
+  <div class="card">
+    <h2>🏆 შენი მიღწევები</h2>
+    <div class="rank-icon" id="rankIcon">🌱</div>
+    <h3 id="rankName">რუკების დამწყები</h3>
+    <p class="small" id="rankText">შეასრულე დავალებები და დააგროვე ქულები!</p>
+    <p class="small">შესრულებული ეტაპები: <b id="doneCount">0</b> / 5</p>
+    <div class="bar"><i id="progress"></i></div>
+    <br>
+    <button class="secondary" onclick="resetProgress()">
+      პროგრესის განულება
+    </button>
+  </div>
+</div>
+
+<nav class="nav">
+  <button data-tab="learn" onclick="openTab('learn')">📖 ვისწავლოთ</button>
+  <button data-tab="practice" class="active" onclick="openTab('practice')">🧩 სავარჯიშოები</button>
+  <button data-tab="awards" onclick="openTab('awards')">🏆 ჯილდოები</button>
+</nav>
+
+<section class="panel" id="learnPanel">
+<div class="card">
+  <h2>📖 რა არის რუკა?</h2>
+  <p class="small">დააკვირდი ფოტოებს და გაეცანი ახალ ინფორმაციას.</p>
+
+  <div class="photo-box">
+    <img class="photo"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Susan_Solomon-Desk_With_Globe_B.jpg/960px-Susan_Solomon-Desk_With_Globe_B.jpg"
+      alt="ნამდვილი გლობუსი">
+    <p><b>გლობუსი</b> — დედამიწის სფეროსებრი მოდელია.</p>
+  </div>
+
+  <h3>რა არის რუკა?</h3>
+  <p style="line-height:1.8">
+    რუკა არის გამოსახულება, რომელიც დედამიწის ზედაპირის
+    ამა თუ იმ ნაწილს ზემოდან დანახული და შემცირებული სახით ასახავს.
+    რუკაზე შეიძლება მთელი დედამიწა, კონტინენტი, ქვეყანა ან ქალაქი იყოს გამოსახული.
+  </p>
+
+  <div class="callout">
+    💡 დაიმახსოვრე: რუკა გვეხმარება ადგილების მოძებნასა და დედამიწის შესწავლაში.
+  </div>
+
+  <h3>რუკა და გლობუსი — რით განსხვავდებიან?</h3>
+
+  <div class="photo-grid">
+    <div class="photo-box">
+      <img class="photo"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Susan_Solomon-Desk_With_Globe_B.jpg/960px-Susan_Solomon-Desk_With_Globe_B.jpg"
+        alt="გლობუსი">
+      <p><b>გლობუსი</b> — დედამიწის სფეროსებრი მოდელია.</p>
+    </div>
+
+    <div class="photo-box">
+      <img class="photo"
+        src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/World_Map.jpg/960px-World_Map.jpg"
+        alt="მსოფლიოს რუკა">
+      <p><b>რუკა</b> — დედამიწის ზედაპირს ბრტყელ სიბრტყეზე გვიჩვენებს.</p>
+    </div>
+  </div>
+
+  <h3>საქართველოს ტოპოგრაფიული რუკა</h3>
+  <div class="photo-box">
+    <img class="photo"
+      src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Georgia_topographic_map_DEMIS.jpg/960px-Georgia_topographic_map_DEMIS.jpg"
+      alt="საქართველოს ტოპოგრაფიული რუკა">
+    <p>
+      ფერები და ხაზები გვეხმარება რელიეფის,
+      მთებისა და დაბლობების გამოსახვაში.
+    </p>
+  </div>
+
+  <h3>რისთვის გვჭირდება რუკა?</h3>
+  <p style="line-height:1.8">
+    რუკით შეგვიძლია გავიგოთ, სად მდებარეობს მთები,
+    მდინარეები, ზღვები, ქალაქები და სხვა ადგილები.
+    გზის საპოვნელადაც ვიყენებთ ქუჩების რუკას ან ციფრულ ნავიგაციას.
+  </p>
+
+  <div class="callout">
+    📌 რუკების კრებულს ატლასი ეწოდება.
+    ატლასში შეიძლება შეგხვდეს მსოფლიოს, საქართველოს,
+    კონტინენტებისა და სხვადასხვა რეგიონის რუკები.
+  </div>
+</div>
+</section>
+
+<section class="panel active" id="practicePanel">
+<div class="card">
+  <h2>🧩 სავარჯიშოების კარიბჭე</h2>
+  <p class="small">
+    დავალებები მარტივიდან რთულისკენ არის დალაგებული.
+    სწორი პასუხებისთვის მიიღებ ქულებს!
+  </p>
+  <div id="practiceContent"></div>
+</div>
+</section>
+
+<section class="panel" id="awardsPanel">
+<div class="card">
+  <h2>🏆 შენი ჯილდოები</h2>
+  <p class="small">დააგროვე ქულები და მოიპოვე ახალი წოდებები!</p>
+  <div id="awardList"></div>
+</div>
+</section>
+
+<footer class="footer">
+  🧭 რუკების მკვლევარი · IV კლასი · სასწავლო რესურსი
+</footer>
+
+</div>
+
+<script>
+const tasks = [
+{
+ title:"🌱 პირველი ნაბიჯები",
+ desc:"ამოიცანი ძირითადი ცნებები",
+ points:10,
+ qs:[
+  ["დედამიწის სფეროსებრი მოდელი რომელია?",
+   ["გლობუსი","ატლასი","ქალაქის რუკა"],0],
+  ["რუკა დედამიწის ზედაპირს როგორ გვიჩვენებს?",
+   ["ზემოდან დანახული და შემცირებული სახით","ნატურალური ზომით","მხოლოდ ფოტოს სახით"],0],
+  ["რუკების კრებულს რა ეწოდება?",
+   ["კომპასი","ატლასი","გლობუსი"],1]
+ ]
+},
+{
+ title:"🧭 დაკვირვების მცოდნე",
+ desc:"გაარჩიე რუკა, გლობუსი და ატლასი",
+ points:15,
+ qs:[
+  ["რომელი შეიძლება გვიჩვენებდეს ერთი ქვეყნის ტერიტორიას?",
+   ["რუკა","მხოლოდ გლობუსი","მხოლოდ ატლასი"],0],
+  ["რა განსხვავებაა რუკასა და გლობუსს შორის?",
+   ["რუკა ბრტყელია, გლობუსი სფეროსებრი","ორივე სფეროსებრია","რუკაზე მხოლოდ წყალია"],0],
+  ["ატლასში რას ვიპოვით?",
+   ["სხვადასხვა რუკას","მხოლოდ ფოტოებს","მხოლოდ ზღაპრებს"],0]
+ ]
+},
+{
+ title:"🗺️ გზის მაძიებელი",
+ desc:"გამოიყენე ცოდნა ყოველდღიურ სიტუაციებში",
+ points:20,
+ qs:[
+  ["უცნობ ქალაქში მუზეუმის მოსაძებნად რას გამოიყენებ?",
+   ["ქუჩების რუკას ან ნავიგაციას","ატლასის ყდას","გლობუსის სადგამს"],0],
+  ["სად მდებარეობს საქართველო? რომელი რესურსი დაგეხმარება?",
+   ["მსოფლიოს ან ევროპის რუკა","მხოლოდ ქუჩის ფოტო","სათამაშო მანქანა"],0],
+  ["რომელი ინფორმაცია შეიძლება წავიკითხოთ რუკაზე?",
+   ["ქალაქებისა და მდინარეების მდებარეობა","ადამიანის ხმა","საკვების გემო"],0]
+ ]
+},
+{
+ title:"🏔️ გეოგრაფიული გამომძიებელი",
+ desc:"დააკვირდი რუკას და გამოიტანე დასკვნა",
+ points:25,
+ qs:[
+  ["ტოპოგრაფიულ რუკაზე ფერები და ხაზები რაში გვეხმარება?",
+   ["რელიეფის გამოსახვაში","ქალაქების ხმების გაგებაში","დროის გასაზომად"],0],
+  ["რატომ არის რუკაზე გამოსახულება შემცირებული?",
+   ["რადგან დიდი ტერიტორია ფურცელზე უნდა მოთავსდეს","რადგან ადგილები სინამდვილეში პატარაა","რადგან რუკა ფოტოაპარატია"],0],
+  ["თუ რუკაზე მდინარე და მთებია აღნიშნული, რას გვაწვდის ეს რუკა?",
+   ["ბუნებრივი ობიექტების მდებარეობას","მხოლოდ მოსახლეობის ასაკს","ამინდის ხმას"],0]
+ ]
+},
+{
+ title:"🌟 რუკების ექსპერტი",
+ desc:"უფრო რთული აზროვნება და გამოყენება",
+ points:30,
+ qs:[
+  ["კლასმა უნდა დაგეგმოს ექსკურსია ქალაქის მუზეუმში. რა არის სასარგებლო?",
+   ["ქუჩების რუკაზე მუზეუმისა და გზის მოძებნა","გლობუსის დატრიალება","ატლასის ფურცლების დათვლა"],0],
+  ["რატომ არ არის რუკა უბრალოდ ჩვეულებრივი ნახატი?",
+   ["მასზე ადგილები გარკვეული წესით, შემცირებული სახით არის გამოსახული","მასზე მხოლოდ ლამაზი ფერები გამოიყენება","ყველა რუკა ერთნაირია"],0],
+  ["რომელი ახსნაა სწორი?",
+   ["რუკა ადგილის გამოსახულებაა, ატლასი კი რუკების კრებული","რუკა წიგნია, ატლასი კი გლობუსი","მათ შორის განსხვავება არ არის"],0]
+ ]
+}
+];
+
+let state = JSON.parse(
+ localStorage.getItem("mapExplorerProgress") ||
+ '{"points":0,"completed":{},"unlocked":1}'
+);
+
+const letters=["ა","ბ","გ"];
+
+function save(){
+ localStorage.setItem("mapExplorerProgress",JSON.stringify(state));
+ render();
+}
+
+function rank(){
+ let p=state.points;
+ if(p>=250) return ["👑","რუკების ოსტატი","შენ უკვე ნამდვილი გეოგრაფიული ექსპერტი ხარ!"];
+ if(p>=150) return ["🏆","გეოგრაფიული ექსპერტი","შენი ცოდნა სულ უფრო იზრდება!"];
+ if(p>=75) return ["🧭","გამოცდილი მკვლევარი","შესანიშნავი პროგრესია!"];
+ if(p>=25) return ["⭐","ცნობისმოყვარე მკვლევარი","კარგი დასაწყისია!"];
+ return ["🌱","რუკების დამწყები","შეასრულე სავარჯიშოები და დააგროვე ქულები!"];
+}
+
+function render(){
+ document.getElementById("points").textContent=state.points;
+
+ let r=rank();
+ document.getElementById("rankIcon").textContent=r[0];
+ document.getElementById("rankName").textContent=r[1];
+ document.getElementById("rankText").textContent=r[2];
+
+ let done=Object.keys(state.completed).length;
+ document.getElementById("doneCount").textContent=done;
+ document.getElementById("progress").style.width=(done/5*100)+"%";
+
+ document.getElementById("levelOverview").innerHTML=tasks.map((t,i)=>{
+  let n=i+1;
+  let finished=!!state.completed[n];
+  let locked=n>state.unlocked;
+  return `
+   <div class="level ${locked?'locked':''}">
+    <div class="level-head">
+     <b>${t.title}</b>
+     <span class="badge">
+      ${finished?'შესრულებულია ✓':locked?'🔒 ჩაკეტილია':'+'+t.points+' ქულა'}
+     </span>
+    </div>
+    <p class="small">${t.desc}</p>
+   </div>`;
+ }).join("");
+
+ document.getElementById("awardList").innerHTML=[
+  ["🌱","პირველი ნაბიჯი",25],
+  ["⭐","ცნობისმოყვარე მკვლევარი",75],
+  ["🧭","გამოცდილი მკვლევარი",150],
+  ["🏆","გეოგრაფიული ექსპერტი",250]
+ ].map(a=>`
+  <div class="level">
+   <b>${a[0]} ${a[1]}</b>
+   <p class="small">საჭიროა ${a[2]} ქულა ·
+   ${state.points>=a[2]?'მოპოვებულია ✓':'ჯერ მოსაპოვებელია'}</p>
+  </div>
+ `).join("");
+}
+
+function renderPractice(){
+ let html="";
+
+ tasks.forEach((t,i)=>{
+  let level=i+1;
+  let locked=level>state.unlocked;
+  let done=!!state.completed[level];
+
+  html+=`
+  <div class="level ${locked?'locked':''}">
+   <div class="level-head">
+    <h3>${t.title}</h3>
+    <span class="badge">
+     ${done?'შესრულებულია':locked?'🔒 ჩაკეტილია':'+'+t.points+' ქულა'}
+    </span>
+   </div>
+   <p class="small">${t.desc}</p>`;
+
+  if(!locked&&!done){
+   t.qs.forEach((q,j)=>{
+    html+=`
+    <div style="padding:13px 0;border-top:1px solid var(--line)">
+     <b>${j+1}. ${q[0]}</b>
+     <div class="choices">
+      ${q[1].map((a,k)=>`
+       <button class="choice"
+        data-level="${level}" data-q="${j}" data-a="${k}">
+        ${letters[k]}. ${a}
+       </button>
+      `).join("")}
+     </div>
+    </div>`;
+   });
+
+   html+=`
+    <button class="primary" onclick="checkLevel(${level})">
+     პასუხების შემოწმება
+    </button>
+    <div class="feedback" id="fb${level}"></div>`;
+  }
+  else if(done){
+   html+='<p class="badge">შენ ეს ეტაპი უკვე გაიარე! 🎉</p>';
+  }
+  else {
+   html+='<p class="small">წინა ეტაპის დასრულების შემდეგ გაიხსნება.</p>';
+  }
+
+  html+='</div>';
+ });
+
+ document.getElementById("practiceContent").innerHTML=html;
+
+ document.querySelectorAll(".choice").forEach(b=>{
+  b.onclick=()=>{
+   document.querySelectorAll(
+    `.choice[data-level="${b.dataset.level}"][data-q="${b.dataset.q}"]`
+   ).forEach(x=>x.classList.remove("selected"));
+
+   b.classList.add("selected");
+  };
+ });
+}
+
+function checkLevel(level){
+ let t=tasks[level-1];
+
+ let answers=t.qs.map((q,i)=>
+  document.querySelector(
+   `.choice[data-level="${level}"][data-q="${i}"].selected`
+  )
+ );
+
+ if(answers.some(x=>!x)){
+  document.getElementById("fb"+level).textContent=
+   "ჯერ ყველა კითხვას უპასუხე.";
+  return;
+ }
+
+ let score=answers.filter((x,i)=>
+  Number(x.dataset.a)===t.qs[i][2]
+ ).length;
+
+ let earned=Math.round(t.points*score/t.qs.length);
+
+ state.points+=earned;
+ state.completed[level]={
+  score:score,
+  total:t.qs.length,
+  earned:earned
+ };
+
+ if(level<5){
+  state.unlocked=Math.max(state.unlocked,level+1);
+ }
+
+ save();
+ renderPractice();
+
+ alert(
+  `შენი შედეგია ${score}/${t.qs.length}. მიიღე ${earned} ქულა!`
+ );
+}
+
+function openTab(name){
+ document.querySelectorAll(".panel").forEach(p=>
+  p.classList.remove("active")
+ );
+
+ document.getElementById(name+"Panel").classList.add("active");
+
+ document.querySelectorAll(".nav button").forEach(b=>
+  b.classList.toggle("active",b.dataset.tab===name)
+ );
+
+ if(name==="practice") renderPractice();
+}
+
+function resetProgress(){
+ if(confirm("ნამდვილად გსურს ქულებისა და პროგრესის განულება?")){
+  state={points:0,completed:{},unlocked:1};
+  save();
+  renderPractice();
+ }
+}
+
+render();
+renderPractice();
+</script>
+</body>
+</html>
